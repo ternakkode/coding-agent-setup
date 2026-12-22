@@ -5,10 +5,15 @@ description: Plan work problem-first into a concise plan with a short todo list.
 
 # Plan Work
 
-Planning is read-only: inspect code and data, but change nothing until the plan is agreed.
+Planning is read-only. Write a plan of about one screen with these sections, in order; give one line to any that does not apply.
 
-1. **Problem.** State expected versus actual behavior and how to reproduce it, backed by evidence from real data or sources (read-only queries, logs, issues), or labelled as an assumption.
-2. **Solution.** Recommend one approach after challenging the proposed one, including the user's. Name each rejected alternative with one reason.
-3. **Plan.** Write the sections in [`${CLAUDE_PLUGIN_ROOT}/skills/plan-work/STRUCTURE.md`](STRUCTURE.md). Done when every edge case has a handling decision and verification is defined.
-4. **Todo.** End with a checklist ordered by dependency: one line per task, each naming its observable done condition.
-5. **Agree.** Present the plan in chat, save it to Git-ignored `tmp/plan-<topic>.md`, and list open decisions. Implement only after agreement.
+1. **Problem:** expected versus actual behavior, reproduction, and evidence from real data or sources, or labelled as an assumption.
+2. **Solution:** one recommended approach, and each rejected alternative with one reason. Challenge the proposed approach, including the user's.
+3. **Product behavior:** what users see and do, before and after.
+4. **Technical approach:** data, interfaces and dependencies.
+5. **Code structure:** a Mermaid flowchart or pseudocode of the main flow, naming the one component that enforces each runtime guarantee.
+6. **Edge cases:** each one handled, deferred or unsupported.
+7. **Verification:** how the problem is reproduced and the fix proven.
+8. **Todo:** tasks in dependency order, one line each with an observable done condition. Mark anything the user did not ask for as optional.
+
+Present the plan in chat, and take open decisions one at a time, each with a concrete example and your recommendation. Save the plan to Git-ignored `tmp/plan-<topic>.md`. Implement only after agreement.
