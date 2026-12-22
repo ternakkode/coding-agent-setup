@@ -19,7 +19,7 @@
 
 ## Contracts and Validation
 
-- Decode external data once, at its input boundary; downstream code trusts the result. Keep vendor I/O apart from business rules.
+- Decode external data once, at its input boundary; downstream code trusts the result. Keep database and vendor I/O apart from business rules.
 - Keep guaranteed fields required and model genuine absence. Avoid defaults, fallbacks or coercion that disguise invalid data.
 - Each runtime check answers a named uncertainty or business rule. Verify the producer's guarantee before removing one, and never drop positivity, precision, authorization or funds checks because a value has a primitive type.
 - Use exact decimal arithmetic for money and quantities.
