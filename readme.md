@@ -1,6 +1,6 @@
 # Coding Agent Setup
 
-My Claude Code setup: shared rules in [CLAUDE.md](CLAUDE.md), two coding guides, and a plugin with the `plan-work` and `handover` skills plus Context7 documentation lookup.
+My Claude Code setup: shared rules in [CLAUDE.md](CLAUDE.md), coding guides, and a plugin with the `plan-work`, `slop-audit` and `handover` skills plus Context7 documentation lookup.
 
 ## Set Up a Device
 
@@ -15,6 +15,12 @@ npm --prefix ~/agents/linting/oxlint ci
 npm --prefix ~/agents/linting/oxlint run install:device
 gh auth login
 ```
+
+## Audit a Work Item
+
+In the target project, run `/coding-agent-setup:slop-audit PR 42` or replace `PR 42` with a ticket, feature, commit, branch, path, `local changes` or `whole repository`. With no argument, the skill uses the active task or local changes.
+
+The [slop audit](coding/slop-audit.md) reviews the full scope, challenges each finding and separates bugs from estimated cleanup savings. It leaves the project unchanged. Ask explicitly to publish an issue.
 
 ## Update or Check a Device
 
