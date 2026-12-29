@@ -1,6 +1,6 @@
 # Coding Agent Setup
 
-My Claude Code setup: shared rules in [CLAUDE.md](CLAUDE.md), coding guides, and a plugin with the `plan-work`, `slop-audit` and `handover` skills plus Context7 documentation lookup.
+My Claude Code setup: shared rules in [CLAUDE.md](CLAUDE.md), coding guides, and a plugin with the `plan-work`, `design-first`, `slop-audit` and `handover` skills plus Context7 documentation lookup.
 
 ## Set Up a Device
 
@@ -15,6 +15,21 @@ npm --prefix ~/agents/linting/oxlint ci
 npm --prefix ~/agents/linting/oxlint run install:device
 gh auth login
 ```
+
+## Design in Sharpner
+
+Optional, for UI work. [Sharpner](https://github.com/ternakkode/sharpner) is a canvas on your own machine where you compare and approve designs before Claude builds them. You need its checkout running (`pnpm start`, Node.js 24+), then connect Claude once:
+
+```sh
+claude mcp add --scope user --transport http sharpner http://localhost:5199/mcp
+```
+
+1. Select a screen on the canvas and ask for options.
+2. Say "watch my comments", then press C on the canvas and write. Claude changes the design a few seconds after each comment. Without watching, say "address my comments" when you are done.
+3. Say "approve version 2", then "build the approved version".
+4. Claude compares the running app with the design, and saves the changed screens back to the canvas.
+
+The [`design-first`](skills/design-first/SKILL.md) skill holds the steps. Designs live only in the Sharpner checkout, in `.wrangler/state`: back that folder up. Keep the app off the open internet, because it has no sign-in.
 
 ## Audit a Work Item
 
